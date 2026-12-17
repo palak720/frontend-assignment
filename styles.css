@@ -161,3 +161,44 @@ h1 {
   text-align: right;
 }
 .due.is-overdue { color: var(--overdue); }
+
+
+
+
+.work-table { display: none; }
+
+.board button {
+  margin: 0 8px 8px 0;
+  padding: 12px 16px;
+  font: 500 14px var(--sans);
+  color: var(--ink);
+  background: var(--sidebar);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.board button.active { border-color: var(--ink); }
+.board button[data-group="Late"] { color: var(--overdue); }
+
+.board details { border-bottom: 1px solid var(--rule); }
+.board summary { padding: 12px 0; cursor: pointer; }
+.board details p { color: var(--ink-soft); }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #181714;
+    --sidebar: #22201c;
+    --rule: #3a372f;
+    --ink: #f0ede3;
+    --ink-soft: #bdb8aa;
+    --muted: #969183;
+    --overdue: #ff7b6b;
+  }
+}
+
+@media (max-width: 700px) {
+  .sidebar { display: none; }
+  .main { padding: 20px 16px; }
+  .board button { width: calc(50% - 8px); }
+}

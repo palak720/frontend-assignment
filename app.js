@@ -66,16 +66,21 @@ async function showSummary() {
     'Late': open.filter(i => i.due < today),
     'Blocked': open.filter(i => i.status === 'blocked'),
     'Client review': open.filter(i => i.status === 'client_review'),
-    'Due soon': open.filter(i => i.due >= today && i.due <= soon)
+    'Due soon': open.filter(i => i.due >= today && i.due <= soon),
+        'Other open': open.filter(i => i.due > soon && !['blocked', 'client_review'].includes(i.status)),
+    'Done': items.filter(i => i.status === 'done')
   };
 
   const box = document.createElement('section');
   box.innerHTML = Object.keys(groups)
     .map(name => `<button data-group="${name}">${name}: ${groups[name].length}</button>`)
     .join('') + '<div id="list"></div>';
-  (document.querySelector('main') || document.body).prepend(box);
+    box.className = 'board';
+  document.querySelector('.page-head').after(box);
 
   function showList(name) {
+        box.querySelectorAll('button').forEach(b =>
+      b.classList.toggle('active', b.dataset.group === name));
     const rows = [...groups[name]].sort((a, b) => a.due.localeCompare(b.due));
     box.querySelector('#list').innerHTML = `<h2>${name}</h2>` + rows.map(i => {
       const days = Math.round((new Date(today) - new Date(i.due)) / 86400000);
