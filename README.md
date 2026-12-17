@@ -1,5 +1,12 @@
 # Frontend assignment: "What do I do first?"
 
+## 3 questions at 10 am
+1. What is late, and who owns it?
+2. What is blocked or waiting on the client?
+3. What is due today or in the next 2 days?
+
+---
+
 This repo is a working copy of one screen from a production studio's work tracker: **All work**, a list of 50 jobs across 5 clients. Every item has the same visual weight, so the late and blocked work hides among the rest.
 
 ![The starting screen](docs/starting-screen.png)
@@ -56,3 +63,5 @@ You may add fields if your design needs them; say which and why.
 - **Built page quality:** the live link works on phone and laptop, with real data and both themes.
 - **States and real data:** empty and overloaded states handled well.
 - **Consistency:** the same spacing, type sizes and colours throughout.
+
+
