@@ -202,3 +202,15 @@ h1 {
   .main { padding: 20px 16px; }
   .board button { width: calc(50% - 8px); }
 }
+
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.filters select, .filters input {
+  flex: 1 1 160px;
+  padding: 10px;
+  font: 14px var(--sans);
+  color: var(--ink);
+  background: var(--sidebar);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
