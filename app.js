@@ -52,26 +52,48 @@ async function main() {
 main();
 
 async function showSummary() {
-  const res = await fetch('data/work-items.json');
-  const { today, items } = await res.json();
+  const get = async url => (await fetch(url)).json();
+  const { today, items } = await get('data/work-items.json');
+  const { people } = await get('data/people-and-clients.json');
+  const names = Object.fromEntries(people.map(p => [p.initials, p.name]));
 
   const end = new Date(today);
   end.setDate(end.getDate() + 2);
   const soon = end.toISOString().slice(0, 10);
 
   const open = items.filter(i => i.status !== 'done');
-  const late = open.filter(i => i.due < today);
-  const blocked = open.filter(i => i.status === 'blocked');
-  const review = open.filter(i => i.status === 'client_review');
-  const dueSoon = open.filter(i => i.due >= today && i.due <= soon);
+  const groups = {
+    'Late': open.filter(i => i.due < today),
+    'Blocked': open.filter(i => i.status === 'blocked'),
+    'Client review': open.filter(i => i.status === 'client_review'),
+    'Due soon': open.filter(i => i.due >= today && i.due <= soon)
+  };
 
   const box = document.createElement('section');
-  box.innerHTML = `
-    <button>Late: ${late.length}</button>
-    <button>Blocked: ${blocked.length} | Review: ${review.length}</button>
-    <button>Due soon: ${dueSoon.length}</button>
-  `;
+  box.innerHTML = Object.keys(groups)
+    .map(name => `<button data-group="${name}">${name}: ${groups[name].length}</button>`)
+    .join('') + '<div id="list"></div>';
   (document.querySelector('main') || document.body).prepend(box);
+
+  function showList(name) {
+    const rows = [...groups[name]].sort((a, b) => a.due.localeCompare(b.due));
+    box.querySelector('#list').innerHTML = `<h2>${name}</h2>` + rows.map(i => {
+      const days = Math.round((new Date(today) - new Date(i.due)) / 86400000);
+      const when = days > 0 ? `${days} days late` : `Due ${i.due}`;
+      return `
+        <details>
+          <summary>${i.title} | ${i.owners.map(o => names[o] || o).join(', ')} | ${when}</summary>
+          <p>${i.id} | ${i.client} | ${i.brand} | ${i.type} | ${i.status} | ${i.priority}</p>
+        </details>`;
+    }).join('');
+  }
+
+  box.addEventListener('click', e => {
+    const button = e.target.closest('button[data-group]');
+    if (button) showList(button.dataset.group);
+  });
+
+  showList('Late');
 }
 
 showSummary();
