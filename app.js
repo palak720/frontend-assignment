@@ -50,3 +50,28 @@ async function main() {
 }
 
 main();
+
+async function showSummary() {
+  const res = await fetch('data/work-items.json');
+  const { today, items } = await res.json();
+
+  const end = new Date(today);
+  end.setDate(end.getDate() + 2);
+  const soon = end.toISOString().slice(0, 10);
+
+  const open = items.filter(i => i.status !== 'done');
+  const late = open.filter(i => i.due < today);
+  const blocked = open.filter(i => i.status === 'blocked');
+  const review = open.filter(i => i.status === 'client_review');
+  const dueSoon = open.filter(i => i.due >= today && i.due <= soon);
+
+  const box = document.createElement('section');
+  box.innerHTML = `
+    <button>Late: ${late.length}</button>
+    <button>Blocked: ${blocked.length} | Review: ${review.length}</button>
+    <button>Due soon: ${dueSoon.length}</button>
+  `;
+  (document.querySelector('main') || document.body).prepend(box);
+}
+
+showSummary();
