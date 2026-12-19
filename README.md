@@ -1,7 +1,5 @@
 # All work: redesigned
 
-Live: [PASTE YOUR PART 1 LIVE LINK HERE]
-
 The "All work" screen of a production studio's work tracker: 50 jobs across 5 clients. The old screen gave every job the same weight, so late and blocked work was lost in the list. This version answers the morning questions first.
 
 ## 3 questions at 10 am
